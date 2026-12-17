@@ -26,6 +26,15 @@ import commercial_bok from "../../assets/commercial-poster/bok-commercial.png";
 import commercial_minwon from "../../assets/commercial-poster/minwon-commercial.png";
 import commercial_nagyeong from "../../assets/commercial-poster/nakyung-commercial.png";
 import commercial_dahae from "../../assets/commercial-poster/dahae-commercial.png";
+import olympics_haesol from "../../assets/olympics/haesol-olympics.png";
+import olympics_dan from "../../assets/olympics/dan-olympics.png";
+import olympics_sora from "../../assets/olympics/sora-olympics.png";
+import olympics_miro from "../../assets/olympics/miro-olympics.png";
+import olympics_yeoreum from "../../assets/olympics/yeoreum-olympics.png";
+import olympics_bok from "../../assets/olympics/bok-olympics.png";
+import olympics_minwon from "../../assets/olympics/minwon-olympics.png";
+import olympics_nagyeong from "../../assets/olympics/nakyung-olympics.png";
+import olympics_dahae from "../../assets/olympics/dahae-olympics.png";
 
 const url = (image: StaticImageData) => image.src;
 export const westernSrc = {
@@ -60,4 +69,15 @@ export const commercialSrc = {
   minwon: url(commercial_minwon),
   nagyeong: url(commercial_nagyeong),
   dahae: url(commercial_dahae),
+} as const;
+export const olympicsSrc = {
+  haesol: url(olympics_haesol),
+  dan: url(olympics_dan),
+  sora: url(olympics_sora),
+  miro: url(olympics_miro),
+  yeoreum: url(olympics_yeoreum),
+  bok: url(olympics_bok),
+  minwon: url(olympics_minwon),
+  nagyeong: url(olympics_nagyeong),
+  dahae: url(olympics_dahae),
 } as const;

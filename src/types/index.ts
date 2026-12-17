@@ -21,6 +21,7 @@ export const galleryIds = [
   "birthday-polaroids",
   "western-bounty",
   "noir-hunters",
+  "laos-olympics-2040",
 ] as const;
 
 export type GalleryId = (typeof galleryIds)[number];

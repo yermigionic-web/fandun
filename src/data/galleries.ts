@@ -1,5 +1,5 @@
 import { animalHuntersSrc, birthdayCafeSrc, magazineSrc, offRecordSrc, seoul1999Src } from "@/data/eventAssets";
-import { commercialSrc, westernSrc, noirSrc } from "@/data/newGalleryImages";
+import { commercialSrc, olympicsSrc, westernSrc, noirSrc } from "@/data/newGalleryImages";
 import type { Gallery } from "@/types";
 
 export const galleries: Gallery[] = [
@@ -81,6 +81,16 @@ export const galleries: Gallery[] = [
     badge: "NEW",
     mood: "editorial",
     cover: noirSrc.haesol,
+    coverHunterId: "haesol",
+  },
+  {
+    id: "laos-olympics-2040",
+    title: "2040 라오스하계올림픽",
+    subtitle: "",
+    description: "",
+    badge: "LIMITED",
+    mood: "editorial",
+    cover: olympicsSrc.haesol,
     coverHunterId: "haesol",
   },
 ];

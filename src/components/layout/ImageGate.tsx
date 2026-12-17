@@ -2,7 +2,19 @@
 
 import { useEffect, useState } from "react";
 import { RuneRing } from "@/components/effects/RuneRing";
-import { preloadSrcs } from "@/lib/preloadSrcs";
+
+const WAIT_CAP_MS = 4500;
+
+function imagesOnScreen() {
+  const viewBottom = window.innerHeight + 160;
+  return [...document.images].filter((img) => {
+    if (!img.currentSrc && !img.src) return false;
+    if (img.complete) return false;
+    if (img.loading === "eager") return true;
+    const rect = img.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < viewBottom;
+  });
+}
 
 export function ImageGate() {
   const [phase, setPhase] = useState<"loading" | "leaving" | "done">("loading");
@@ -16,11 +28,12 @@ export function ImageGate() {
     let closed = false;
     let frame = 0;
     let leaveTimer = 0;
-    const timers: number[] = [];
+    let capTimer = 0;
     const release = () => held.forEach((element) => element?.removeAttribute("inert"));
     const close = () => {
       if (cancelled || closed) return;
       closed = true;
+      setPercent(100);
       setPhase("leaving");
       leaveTimer = window.setTimeout(() => {
         if (cancelled) return;
@@ -29,8 +42,8 @@ export function ImageGate() {
       }, 460);
     };
 
-    const total = preloadSrcs.length;
-    if (total === 0) {
+    const pending = imagesOnScreen();
+    if (pending.length === 0) {
       close();
       return () => {
         cancelled = true;
@@ -40,39 +53,44 @@ export function ImageGate() {
     }
 
     let done = 0;
+    const total = pending.length;
     const tick = () => {
-      if (cancelled) return;
+      if (cancelled || closed) return;
       done += 1;
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
         frame = 0;
-        if (cancelled) return;
+        if (cancelled || closed) return;
         setPercent(Math.min(100, Math.round((done / total) * 100)));
         if (done >= total) close();
       });
     };
 
-    preloadSrcs.forEach((src) => {
-      const image = new Image();
+    const unlisten: Array<() => void> = [];
+    pending.forEach((img) => {
       let settled = false;
       const finish = () => {
         if (settled) return;
         settled = true;
-        window.clearTimeout(timer);
         tick();
       };
-      const timer = window.setTimeout(finish, 20000);
-      timers.push(timer);
-      image.onload = finish;
-      image.onerror = finish;
-      image.src = src;
+      img.addEventListener("load", finish);
+      img.addEventListener("error", finish);
+      unlisten.push(() => {
+        img.removeEventListener("load", finish);
+        img.removeEventListener("error", finish);
+      });
+      if (img.complete) finish();
     });
+
+    capTimer = window.setTimeout(close, WAIT_CAP_MS);
 
     return () => {
       cancelled = true;
       window.clearTimeout(leaveTimer);
+      window.clearTimeout(capTimer);
       window.cancelAnimationFrame(frame);
-      timers.forEach((timer) => window.clearTimeout(timer));
+      unlisten.forEach((stop) => stop());
       release();
     };
   }, []);

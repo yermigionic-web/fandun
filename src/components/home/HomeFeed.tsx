@@ -26,7 +26,7 @@ export function HomeFeed() {
         <Container>
           <SectionHeading
             eyebrow="150K GALLERY"
-            title="여덟 개의 한정 아카이브"
+            title="아홉 개의 한정 아카이브"
             action={
               <Link href="/gallery" className="inline-flex min-h-11 items-center text-sm font-semibold">
                 전체 보기
