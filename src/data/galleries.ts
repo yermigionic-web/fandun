@@ -5,8 +5,8 @@ import type { Gallery } from "@/types";
 export const galleries: Gallery[] = [
   {
     id: "commercial-posters",
-    title: "",
-    subtitle: "",
+    title: "COMMERCIAL HUNTERS",
+    subtitle: "가상 브랜드 광고 아카이브",
     description: "",
     badge: "POPULAR",
     mood: "editorial",

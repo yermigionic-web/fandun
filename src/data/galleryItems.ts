@@ -1,6 +1,7 @@
+import { getCommercialCampaign } from "@/data/commercialData";
 import { animalHuntersSrc, birthdayCafeSrc, magazineSrc, offRecordSrc, seoul1999Src } from "@/data/eventAssets";
 import { commercialSrc, westernSrc, noirSrc } from "@/data/newGalleryImages";
-import type { Aspect, GalleryId, GalleryItem, HunterId } from "@/types";
+import { hunterIds, type Aspect, type GalleryId, type GalleryItem, type HunterId } from "@/types";
 
 function item(
   id: string,
@@ -17,15 +18,10 @@ function item(
 }
 
 export const galleryItems: GalleryItem[] = [
-  item("commercial-haesol", "commercial-posters", "haesol", "", "", commercialSrc.haesol, [], "portrait"),
-  item("commercial-dan", "commercial-posters", "dan", "", "", commercialSrc.dan, [], "portrait"),
-  item("commercial-sora", "commercial-posters", "sora", "", "", commercialSrc.sora, [], "portrait"),
-  item("commercial-miro", "commercial-posters", "miro", "", "", commercialSrc.miro, [], "portrait"),
-  item("commercial-yeoreum", "commercial-posters", "yeoreum", "", "", commercialSrc.yeoreum, [], "portrait"),
-  item("commercial-bok", "commercial-posters", "bok", "", "", commercialSrc.bok, [], "portrait"),
-  item("commercial-minwon", "commercial-posters", "minwon", "", "", commercialSrc.minwon, [], "portrait"),
-  item("commercial-nagyeong", "commercial-posters", "nagyeong", "", "", commercialSrc.nagyeong, [], "portrait"),
-  item("commercial-dahae", "commercial-posters", "dahae", "", "", commercialSrc.dahae, [], "portrait"),
+  ...hunterIds.map((id) => {
+    const campaign = getCommercialCampaign(id);
+    return item(`commercial-${id}`, "commercial-posters", id, campaign.previewTitle, campaign.previewDesc, commercialSrc[id], [], "portrait");
+  }),
   item("western-haesol", "western-bounty", "haesol", "곽해솔 · 무법과 낭만", "“내 목에 걸린 현상금, 챙겨갈 배짱이 있는 놈이 아직 안 태어났던데?”\n\n붉은 사암 계곡을 피로 물들인 전설적인 갱단의 수장. 보안관들이 벽마다 덕지덕지 붙여둔 자기 현상수배 전단을 뜯어내 시가 불을 붙이는 오만함. 찰랑거리는 금빛 단추와 먼지 묻은 붉은 벨벳 조끼 아래, 서부에서 가장 위험하고 아름다운 무법자.", westernSrc.haesol, [], "portrait"),
   item("western-dan", "western-bounty", "dan", "류단 · 들판의 여행자", "“모닥불 꺼지면 코요테들이 내려와. 판초 안으로 더 바짝 붙어.”\n\n협곡의 칼바람, 오직 밤하늘의 북극성과 말 발굽 소리에만 의지해 대륙을 횡단하는 고독한 총잡이. 어깨에 두른 낡은 멕시칸 판초와 챙이 닳아버린 가죽 모자 밑으로, 수많은 총격전을 거쳐온 서늘한 흉터가 얼핏 드러난다. 불씨가 잦아들 무렵, 차가운 밤공기에 떨고 있는 말을 쓰다듬으며 시선을 돌린다.", westernSrc.dan, [], "portrait"),
   item("western-sora", "western-bounty", "sora", "황보소라 · 야성적 머스탱", "“저 철마 굴뚝에서 연기 뿜는 거 봤지? 오늘 털면 한 달은 바다 냄새 맡으면서 살 수 있어.”\n\n광활한 프레리 초원을 전속력으로 질주하는 야생마의 고삐를 쥐고, 달리는 증기기관차 지붕 위로 거침없이 뛰어오르는 무법자. 목에 두른 붉은 반다나를 턱 밑으로 끌어내리며 햇살에 그을린 얼굴로 이를 드러내고 웃는다.", westernSrc.sora, [], "portrait"),

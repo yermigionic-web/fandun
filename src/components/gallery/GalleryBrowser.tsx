@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { CommercialDetail } from "@/components/gallery/CommercialDetail";
 import { GalleryLightbox } from "@/components/gallery/GalleryLightbox";
 import { PolaroidFrame } from "@/components/birthday/PolaroidFrame";
 import { MediaFrame } from "@/components/ui/MediaFrame";
@@ -35,6 +36,7 @@ export function GalleryBrowser({ gallery, items }: { gallery: Gallery; items: Ga
   const tags = useMemo(() => Array.from(new Set(items.flatMap((item) => item.tags))), [items]);
   const affiliations = useMemo(() => Array.from(new Set(hunters.map((hunter) => hunter.affiliation.ko))), [hunters]);
 
+  const commercial = gallery.id === "commercial-posters";
   const filtered = items.filter((item) => {
     const ids = itemHunterIds(item);
     const linked = ids.flatMap((id) => {
@@ -99,7 +101,7 @@ export function GalleryBrowser({ gallery, items }: { gallery: Gallery; items: Ga
           </button>
         </div>
       ) : (
-        <div className={cn("grid gap-4", gallery.mood === "playful" ? "grid-cols-2 md:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-3")}>
+        <div className={cn("grid gap-4", commercial ? "grid-cols-1 md:grid-cols-3" : gallery.mood === "playful" ? "grid-cols-2 md:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-3")}>
           {filtered.map((item) => {
             const hunter = getHunter(item.hunterId);
             if (!hunter) return null;
@@ -125,7 +127,7 @@ export function GalleryBrowser({ gallery, items }: { gallery: Gallery; items: Ga
                   {gallery.mood !== "polaroid" ? (
                     <span className="mt-3 block">
                       <span className={cn("block font-semibold", gallery.mood === "editorial" && "font-editorial text-xl italic")}>{item.title}</span>
-                      {item.caption ? <span className="mt-1 block whitespace-pre-line text-sm text-muted">{item.caption}</span> : null}
+                      {item.caption ? <span className={cn("mt-1 block whitespace-pre-line text-sm text-muted", commercial && "leading-relaxed")}>{item.caption}</span> : null}
                     </span>
                   ) : null}
                 </button>
@@ -139,7 +141,11 @@ export function GalleryBrowser({ gallery, items }: { gallery: Gallery; items: Ga
           })}
         </div>
       )}
-      <GalleryLightbox items={filtered} activeId={activeId} onClose={() => setActiveId(null)} onActive={setActiveId} />
+      {commercial ? (
+        <CommercialDetail items={filtered} activeId={activeId} onClose={() => setActiveId(null)} />
+      ) : (
+        <GalleryLightbox items={filtered} activeId={activeId} onClose={() => setActiveId(null)} onActive={setActiveId} />
+      )}
     </div>
   );
 }
