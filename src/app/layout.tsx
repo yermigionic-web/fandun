@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Outfit } from "next/font/google";
 import Script from "next/script";
 import { EnteringToast } from "@/components/effects/EnteringToast";
 import { ImageGate } from "@/components/layout/ImageGate";
@@ -9,20 +8,6 @@ import { ThemeStyle } from "@/components/layout/ThemeStyle";
 import { ThemeProvider } from "@/context/ThemeProvider";
 import { THEME_BOOT } from "@/lib/theme";
 import "./globals.css";
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-outfit",
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -40,7 +25,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" className={`${outfit.variable} ${newsreader.variable}`} suppressHydrationWarning>
+    <html lang="ko" suppressHydrationWarning>
       <head>
         {/* Root layout stylesheets apply to every route. */}
         {/* eslint-disable @next/next/no-page-custom-font */}
@@ -50,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Myeongjo:wght@400;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Outfit:wght@500;600;700&display=swap"
         />
         {/* eslint-enable @next/next/no-page-custom-font */}
       </head>
