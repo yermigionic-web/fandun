@@ -17,6 +17,15 @@ import noir_bok from "../../assets/noir-hunters/noirhunter-bok.png";
 import noir_minwon from "../../assets/noir-hunters/noirhunter-minwon.png";
 import noir_nagyeong from "../../assets/noir-hunters/noirhunter-nakyung.png";
 import noir_dahae from "../../assets/noir-hunters/noirhunter-dahae.png";
+import commercial_haesol from "../../assets/commercial-poster/haesol-commercial.png";
+import commercial_dan from "../../assets/commercial-poster/dan-commercial.png";
+import commercial_sora from "../../assets/commercial-poster/sora-commercial.png";
+import commercial_miro from "../../assets/commercial-poster/miro-commercial.png";
+import commercial_yeoreum from "../../assets/commercial-poster/yeoreum-commercial.png";
+import commercial_bok from "../../assets/commercial-poster/bok-commercial.png";
+import commercial_minwon from "../../assets/commercial-poster/minwon-commercial.png";
+import commercial_nagyeong from "../../assets/commercial-poster/nakyung-commercial.png";
+import commercial_dahae from "../../assets/commercial-poster/dahae-commercial.png";
 
 const url = (image: StaticImageData) => image.src;
 export const westernSrc = {
@@ -40,4 +49,15 @@ export const noirSrc = {
   minwon: url(noir_minwon),
   nagyeong: url(noir_nagyeong),
   dahae: url(noir_dahae),
+} as const;
+export const commercialSrc = {
+  haesol: url(commercial_haesol),
+  dan: url(commercial_dan),
+  sora: url(commercial_sora),
+  miro: url(commercial_miro),
+  yeoreum: url(commercial_yeoreum),
+  bok: url(commercial_bok),
+  minwon: url(commercial_minwon),
+  nagyeong: url(commercial_nagyeong),
+  dahae: url(commercial_dahae),
 } as const;

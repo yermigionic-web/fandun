@@ -13,6 +13,7 @@ export const hunterIds = [
 export type HunterId = (typeof hunterIds)[number];
 
 export const galleryIds = [
+  "commercial-posters",
   "hunter-posters",
   "sd-animal",
   "another-seoul-1999",
@@ -92,7 +93,7 @@ export type Gallery = {
   title: string;
   subtitle: string;
   description: string;
-  badge?: "NEW" | "LIMITED" | "POPULAR";
+  badge?: "NEW" | "LIMITED" | "POPULAR" | "OFFICIAL";
   mood: GalleryMood;
   cover: string;
   coverHunterId: HunterId;

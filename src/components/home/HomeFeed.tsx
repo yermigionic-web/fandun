@@ -25,8 +25,8 @@ export function HomeFeed() {
       <section className="py-14">
         <Container>
           <SectionHeading
-            eyebrow="100K GALLERY"
-            title="일곱 개의 한정 아카이브"
+            eyebrow="150K GALLERY"
+            title="여덟 개의 한정 아카이브"
             action={
               <Link href="/gallery" className="inline-flex min-h-11 items-center text-sm font-semibold">
                 전체 보기

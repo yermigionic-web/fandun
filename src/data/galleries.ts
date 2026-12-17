@@ -1,14 +1,24 @@
 import { animalHuntersSrc, birthdayCafeSrc, magazineSrc, offRecordSrc, seoul1999Src } from "@/data/eventAssets";
-import { westernSrc, noirSrc } from "@/data/newGalleryImages";
+import { commercialSrc, westernSrc, noirSrc } from "@/data/newGalleryImages";
 import type { Gallery } from "@/types";
 
 export const galleries: Gallery[] = [
+  {
+    id: "commercial-posters",
+    title: "",
+    subtitle: "",
+    description: "",
+    badge: "POPULAR",
+    mood: "editorial",
+    cover: commercialSrc.haesol,
+    coverHunterId: "haesol",
+  },
   {
     id: "hunter-posters",
     title: "Hunter Posters",
     subtitle: "공식 포스터 아카이브",
     description: "중계 전과 광고 사이에 걸린, 가장 단정한 얼굴들.",
-    badge: "POPULAR",
+    badge: "OFFICIAL",
     mood: "editorial",
     cover: magazineSrc.haesol,
     coverHunterId: "haesol",
