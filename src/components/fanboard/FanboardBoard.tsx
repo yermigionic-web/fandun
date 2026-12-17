@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { FavoriteFanboardSpotlight } from "@/components/favorite/PageSpotlights";
 import { FanboardPostCard } from "@/components/fanboard/FanboardPostCard";
 import { fanboardCategories, fanboardPosts } from "@/data/fanboardPosts";
 import { cn } from "@/lib/cn";
@@ -28,6 +29,7 @@ export function FanboardBoard() {
 
   return (
     <div>
+      <FavoriteFanboardSpotlight />
       <div className="no-scrollbar mb-4 flex gap-2 overflow-x-auto pb-1">
         <FilterChip active={category === "ALL"} onClick={() => setCategory("ALL")}>
           ALL

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { EnteringToast } from "@/components/effects/EnteringToast";
+import { FavoriteChibiWidget } from "@/components/favorite/FavoriteChibiWidget";
 import { ImageGate } from "@/components/layout/ImageGate";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <SiteFooter />
           <EnteringToast />
+          <FavoriteChibiWidget />
         </ThemeProvider>
       </body>
     </html>

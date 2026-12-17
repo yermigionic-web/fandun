@@ -7,7 +7,9 @@ import { RuneCorner } from "@/components/effects/RuneCorner";
 import { MagicRipple } from "@/components/effects/MagicRipple";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { getHunter } from "@/data/hunters";
+import { getGalleryCoverForFavorite } from "@/lib/galleryCover";
 import { cn } from "@/lib/cn";
+import { useFavoriteHunter } from "@/lib/useFavoriteHunter";
 import { prefersReducedMotion } from "@/lib/motion";
 import type { Gallery } from "@/types";
 
@@ -33,7 +35,9 @@ export function GalleryCard({
   featured?: boolean;
 }) {
   const router = useRouter();
-  const hunter = getHunter(gallery.coverHunterId);
+  const favorite = useFavoriteHunter();
+  const cover = getGalleryCoverForFavorite(gallery, favorite?.id ?? null);
+  const hunter = getHunter(cover.hunterId);
   const [ripple, setRipple] = useState<{ x: number; y: number; key: number } | null>(null);
   const label = `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
 
@@ -60,11 +64,16 @@ export function GalleryCard({
       <RuneCorner className="absolute right-3 top-3 z-10 h-9 w-9 opacity-70" />
       <div className={cn("exhibit-media relative", gallery.mood === "polaroid" && "bg-white p-2.5 pb-5", gallery.mood === "playful" && "p-1.5")}>
         <MediaFrame
-          src={gallery.cover}
+          key={cover.src}
+          src={cover.src}
           alt=""
           monogram={hunter?.monogram}
           tone={hunter?.theme}
-          className={cn(featured && gallery.mood === "editorial" ? "aspect-[4/5] sm:aspect-[3/4]" : aspect[gallery.mood], "w-full rounded-[22px]")}
+          className={cn(
+            "transition-opacity duration-500",
+            featured && gallery.mood === "editorial" ? "aspect-[4/5] sm:aspect-[3/4]" : aspect[gallery.mood],
+            "w-full rounded-[22px]",
+          )}
         />
         {gallery.badge ? (
           <span className="absolute left-3 top-3 rounded-full bg-white/92 px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] shadow-sm">

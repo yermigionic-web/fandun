@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { FavoriteHunterSpotlight } from "@/components/favorite/PageSpotlights";
 import { HunterCard } from "@/components/hunter/HunterCard";
 import { OrgLogo } from "@/components/hunter/OrgLogo";
 import { organizations } from "@/data/organizations";
@@ -14,6 +15,7 @@ export function HunterDirectory() {
 
   return (
     <>
+      <FavoriteHunterSpotlight />
       <div className="no-scrollbar mb-6 flex gap-2 overflow-x-auto pb-1">
         <FilterChip active={organizationId === "all"} onClick={() => setOrganizationId("all")} label="전체">
           전체

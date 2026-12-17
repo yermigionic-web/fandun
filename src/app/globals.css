@@ -733,6 +733,75 @@ html:has(#fandun-gate:not(.is-open)) {
   padding: 0 14px;
 }
 
+@keyframes chibi-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes chibi-jelly {
+  0% {
+    transform: scale(1, 1);
+  }
+  16% {
+    transform: scale(1.18, 0.84);
+  }
+  36% {
+    transform: scale(0.88, 1.14);
+  }
+  56% {
+    transform: scale(1.06, 0.95);
+  }
+  76% {
+    transform: scale(0.98, 1.02);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes chibi-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes chibi-bubble-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+}
+
+.chibi-float {
+  animation: chibi-float 3s ease-in-out infinite;
+}
+
+.chibi-figure {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9)) drop-shadow(0 8px 8px rgba(72, 54, 46, 0.16));
+}
+
+.chibi-bubble-in {
+  animation: chibi-bubble-in 0.28s ease;
+}
+
+.chibi-bubble-out {
+  animation: chibi-bubble-out 0.32s ease forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

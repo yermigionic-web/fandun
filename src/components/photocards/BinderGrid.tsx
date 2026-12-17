@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { FavoriteBinderSpotlight } from "@/components/favorite/PageSpotlights";
 import { PhotocardFace } from "@/components/photocards/PhotocardFace";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
@@ -57,6 +58,7 @@ export function BinderGrid() {
 
   return (
     <div>
+      <FavoriteBinderSpotlight />
       <div className="surface mb-6 flex flex-wrap items-end justify-between gap-4 p-5">
         <div>
           <p className="text-[11px] font-semibold tracking-[0.18em] text-muted">COLLECTED</p>

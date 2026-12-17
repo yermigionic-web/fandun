@@ -105,6 +105,7 @@ export function GalleryBrowser({ gallery, items }: { gallery: Gallery; items: Ga
           {filtered.map((item) => {
             const hunter = getHunter(item.hunterId);
             if (!hunter) return null;
+            const caption = gallery.id === "laos-olympics-2040" && item.caption ? firstSentence(item.caption) : item.caption;
             const frame = (
               <MediaFrame
                 src={item.src}
@@ -127,7 +128,7 @@ export function GalleryBrowser({ gallery, items }: { gallery: Gallery; items: Ga
                   {gallery.mood !== "polaroid" ? (
                     <span className="mt-3 block">
                       <span className={cn("block font-semibold", gallery.mood === "editorial" && "font-editorial text-xl italic")}>{item.title}</span>
-                      {item.caption ? <span className={cn("mt-1 block whitespace-pre-line text-sm text-muted", commercial && "leading-relaxed")}>{item.caption}</span> : null}
+                      {caption ? <span className={cn("mt-1 block whitespace-pre-line text-sm text-muted", commercial && "leading-relaxed")}>{caption}</span> : null}
                     </span>
                   ) : null}
                 </button>
@@ -148,6 +149,11 @@ export function GalleryBrowser({ gallery, items }: { gallery: Gallery; items: Ga
       )}
     </div>
   );
+}
+
+function firstSentence(text: string) {
+  const match = text.match(/^.+?(?<!\d)[.!?](?=\s|$)/);
+  return match?.[0] ?? text;
 }
 
 function ChipRow({ label, children }: { label: string; children: React.ReactNode }) {
